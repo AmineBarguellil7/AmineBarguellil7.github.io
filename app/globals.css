@@ -134,7 +134,7 @@ body::before { opacity: .024; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--primary); color: #030a19; padding: .8rem 1.2rem; }
 .skip-link:focus { top: 1rem; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
-header { background: #030a1940; backdrop-filter: blur(12px); }
+header { background: #030a19cc; backdrop-filter: blur(12px); }
 .section-shell { max-width: 90rem; }
 .page-shell { --section-space-before: 5rem; --section-space-after: 10rem; }
 .section-space { padding-top: var(--section-space-before); padding-bottom: var(--section-space-after); }
@@ -248,7 +248,7 @@ footer .text-\[\#777870\] { color: #c0cce0; }
 }
 
 /* Keep the chapter titles legible against moving foreground geometry. */
-[data-gsap-heading]::before { content: ""; position: absolute; inset: -2rem -3vw; z-index: -1; background: radial-gradient(ellipse, #03091966, transparent 70%); pointer-events: none; }
+[data-gsap-heading]::before { content: ""; position: absolute; inset: -6rem -6vw; z-index: -1; background: radial-gradient(ellipse closest-side, #030919bf, #030919b3 65%, transparent); pointer-events: none; }
 
 /* Share a content row so the portrait follows the text's actual position. */
 @media (min-width: 768px) {
@@ -277,4 +277,99 @@ footer .text-\[\#777870\] { color: #c0cce0; }
 @media (max-width: 767px) {
   .hero-details { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 3rem; }
   .hero-portrait { justify-self: center; margin-top: 0; }
+}
+
+/* Education chapter: timeline panel in the same visual language as #experience. */
+#education .education-timeline { --edu-pad: 3rem; position: relative; display: grid; gap: 2.5rem; margin-top: 3rem; padding: var(--edu-pad); border: 1px solid #eed5ab33; list-style: none; }
+#education .education-timeline::before { content: ""; position: absolute; top: var(--edu-pad); bottom: var(--edu-pad); left: calc(var(--edu-pad) + 15rem); width: 1px; background: #ffe38a55; }
+#education .education-entry { position: relative; }
+#education .education-entry::before { content: ""; position: absolute; left: calc(15rem - .3125rem); top: 1.75rem; z-index: 1; width: .625rem; height: .625rem; border-radius: 999px; background: var(--primary); box-shadow: 0 0 0 8px #10110e; }
+#education .education-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+#education .education-period { padding-top: 1.5rem; padding-right: 2rem; font-family: var(--font-code); font-size: .75rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+#education .education-body { position: relative; min-width: 0; padding: 1.5rem 11rem 0 2.5rem; }
+#education .education-entry + .education-entry .education-body { border-top: 1px solid #d5cdd4; }
+#education .education-year { position: absolute; top: 1.25rem; right: 0; font-family: Georgia, serif; font-size: clamp(4rem, 7vw, 6.5rem); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px #c7d3e3; opacity: .45; pointer-events: none; user-select: none; }
+#education .education-institution { font-size: 2.25rem; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; color: #fff; }
+#education .education-location { margin-top: .5rem; font-size: .875rem; color: #c3cede; }
+#education .education-degree { margin-top: .75rem; font-family: Georgia, serif; font-size: 1.875rem; font-weight: 500; line-height: 1.25; color: #fff; }
+#education .education-notes { margin-top: 1.25rem; display: grid; gap: .5rem; list-style: none; }
+#education .education-notes li { display: flex; align-items: baseline; gap: .5rem; font-family: var(--font-code); font-size: .65rem; letter-spacing: .1em; line-height: 1.7; text-transform: uppercase; color: var(--primary); }
+#education .education-notes svg { transform: translateY(.1rem); }
+
+/* Languages chapter: hairline cards in the same language as #certifications. */
+#languages .languages-grid { display: grid; gap: 1rem; margin-top: 3rem; list-style: none; }
+#languages .language-card { position: relative; min-height: 20rem; overflow: hidden; padding: 1.75rem 1.75rem 6rem; border: 1px solid #cde0ff30; }
+#languages .language-card-top { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-code); font-size: .75rem; color: #b9c8dd; }
+#languages .language-code { position: absolute; right: 1.25rem; bottom: 4.5rem; font-family: Georgia, serif; font-size: 6rem; line-height: 1; letter-spacing: -.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px #c7d3e3; opacity: .35; pointer-events: none; user-select: none; }
+#languages .language-name { position: relative; margin-top: 3.5rem; font-family: Georgia, serif; font-size: 1.8rem; font-weight: 500; line-height: 1.375; }
+#languages .language-native { position: relative; margin-top: .5rem; font-size: .875rem; color: #b9c8dd; text-align: left; }
+#languages .language-level { position: absolute; inset: auto 1.75rem 1.75rem; display: flex; align-items: center; gap: .5rem; padding-top: 1rem; border-top: 1px solid #b9c8dd; font-family: var(--font-code); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+@media (min-width: 768px) {
+  #languages .languages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  #education .education-timeline { --edu-pad: 2rem; }
+  #education .education-body { padding-right: 0; }
+  #education .education-year { display: none; }
+  #languages .language-code { font-size: 4.5rem; }
+}
+@media (max-width: 767px) {
+  #education .education-timeline { --edu-pad: 1.5rem; }
+  #education .education-timeline::before { left: calc(var(--edu-pad) + .6rem); }
+  #education .education-entry::before { left: calc(.6rem - .3125rem); top: .35rem; }
+  #education .education-row { grid-template-columns: minmax(0, 1fr); padding-left: 2.25rem; }
+  #education .education-period { padding: 0; }
+  #education .education-body { padding: 1rem 0 0; }
+  #education .education-entry + .education-entry .education-body { border-top: 0; }
+  #education .education-year { display: none; }
+  #education .education-institution { font-size: 1.875rem; }
+  #education .education-degree { font-size: 1.5rem; }
+  #languages .language-card { min-height: 16rem; }
+}
+
+/* Readability scrims: content blocks that sit on the WebGL scene get the same
+   frosted navy as .about-stats so text keeps AA contrast on bright scenes. */
+#experience > .mt-16,
+#education .education-timeline,
+#skills article, #skills article:hover,
+#projects .section-card,
+#certifications article,
+#languages .language-card,
+.contact-panel .contact-links,
+footer > .section-shell { background: #030a19b3; backdrop-filter: blur(16px); }
+.contact-panel .contact-links { padding-inline: 1.25rem; }
+/* Open chapter titles keep the scene visible; a tight navy halo carries contrast. */
+[data-gsap-heading] .eyebrow,
+[data-gsap-heading] h2,
+[data-gsap-heading] .section-copy,
+.contact-panel .contact-title,
+#home .hero-actions > span { text-shadow: 0 0 2px #030a19, 0 0 10px #030a19, 0 0 24px #030a19cc; }
+#home .hero-actions > span { color: #a6a79e; }
+.contact-panel .contact-title { position: relative; isolation: isolate; }
+.contact-panel .contact-title::before { content: ""; position: absolute; inset: -6rem -6vw; z-index: -1; background: radial-gradient(ellipse closest-side, #030919bf, #030919b3 65%, transparent); pointer-events: none; }
+
+/* About lead line: the site's serif-italic emphasis (as in the hero and contact titles). */
+[data-gsap-heading] .section-lead { max-width: 40rem; margin: 1.25rem auto 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: #fff8e7; text-shadow: 0 2px 12px #010715; }
+
+/* Touch sizing below the desktop-nav breakpoint: 44px tap targets. */
+@media (max-width: 1099px) {
+  header button[aria-label="Back to top"] { min-width: 44px; min-height: 44px; }
+  header button[aria-label="Toggle navigation"] { width: 44px; height: 44px; }
+  header .section-shell > a[href="#contact"] { min-height: 44px; }
+  #home .hero-actions > a.group { min-height: 44px; }
+  #projects .section-card a[aria-label] { width: 44px; min-width: 44px; height: 44px; }
+  footer a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+}
+/* Mobile body copy at 16px. */
+@media (max-width: 767px) {
+  .about-stats p,
+  #skills article p,
+  #projects .section-card p,
+  #experience li,
+  #education .education-location,
+  #certifications article p,
+  #languages .language-native,
+  .contact-panel .contact-links p:not(.contact-label),
+  footer p, footer a { font-size: 1rem; }
+  [data-gsap-heading] .section-lead { font-size: 1.15rem; }
 }

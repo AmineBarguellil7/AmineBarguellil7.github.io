@@ -7,7 +7,7 @@ type Certification = { name: string; issuer: string; status: string };
 export function CertificationsSection({ items }: { items: readonly Certification[] }) {
   return (
     <section id="certifications" className="section-shell section-space">
-      <Reveal><SectionHeading eyebrow="CERTIFICATIONS" title="Credentials that back the work" description="Selected certifications across cloud-native engineering, AI, and machine learning — supporting the technologies and systems I work with in practice" /></Reveal>
+      <Reveal><SectionHeading eyebrow="CERTIFICATIONS" title="Credentials that back the work" description="Selected certifications across cloud-native engineering, frontend development, data, and machine learning — supporting the technologies and systems I work with in practice" /></Reveal>
       <div className="mt-16 grid auto-rows-fr gap-px bg-white/15 p-px sm:grid-cols-2 xl:grid-cols-4">
         {items.map((item, index) => <Reveal key={item.name} delay={index * .08} variant="zoom" className="grid">
           <article className="group relative min-h-64 overflow-hidden bg-[#12130f] p-7">

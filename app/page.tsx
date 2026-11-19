@@ -1,7 +1,9 @@
 import { AboutSection } from "@/components/sections/about-section";
 import { CertificationsSection } from "@/components/sections/certifications-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import { EducationSection } from "@/components/sections/education-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
+import { LanguagesSection } from "@/components/sections/languages-section";
 import { Footer } from "@/components/sections/footer";
 import { HeroSection } from "@/components/sections/hero-section";
 import { Navbar } from "@/components/sections/navbar";
@@ -22,7 +24,9 @@ export default function Home() {
         <SkillsSection categories={portfolioData.skillCategories} />
         <ProjectsSection projects={portfolioData.projects} />
         <ExperienceSection items={portfolioData.experience} />
+        <EducationSection items={portfolioData.education} />
         <CertificationsSection items={portfolioData.certifications} />
+        <LanguagesSection items={portfolioData.languages} />
         <ContactSection contact={portfolioData.contact} />
       </main>
       <Footer

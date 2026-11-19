@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { chapterIds, motionState } from "@/components/cinematic/motion-state";
+import { chapterIds, headingOnlyIds, motionState } from "@/components/cinematic/motion-state";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,7 +57,8 @@ export function GsapPortfolioEffects() {
           scrollTrigger: { trigger: card, start: "top 98%", end: "top 48%", scrub: .7 },
         });
       });
-      sections.slice(1).forEach(section => {
+      const headingOnlySections = headingOnlyIds.map(id => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+      [...sections.slice(1), ...headingOnlySections].forEach(section => {
         const heading = section.querySelector("[data-gsap-heading]");
         if (heading) gsap.fromTo(heading, { y: 65, rotationX: 7, opacity: .25 }, { y: 0, rotationX: 0, opacity: 1, ease: "power2.out", scrollTrigger: { trigger: heading, start: "top 92%", end: "top 45%", scrub: .7 } });
       });
@@ -131,6 +132,7 @@ export function GsapPortfolioEffects() {
       document.documentElement.addEventListener("pointerleave", resetPointer);
       const observer = new ResizeObserver(() => { measure(); update(); });
       stops.forEach(el => observer.observe(el));
+      headingOnlySections.forEach(el => observer.observe(el));
       void document.fonts.ready.then(() => { if (active) ScrollTrigger.refresh(); });
       update();
       return () => {

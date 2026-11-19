@@ -4,6 +4,7 @@ type SectionHeadingProps = {
   eyebrow: string;
   title?: string;
   description: string;
+  lead?: string;
   align?: "left" | "center";
 };
 
@@ -11,6 +12,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  lead,
   align = "left",
 }: SectionHeadingProps) {
   return (
@@ -29,6 +31,7 @@ export function SectionHeading({
           </h2>
         ) : null}
         <p className="section-copy">{description}</p>
+        {lead ? <p className="section-lead">{lead}</p> : null}
       </div>
     </div>
   );
