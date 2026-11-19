@@ -134,7 +134,7 @@ body::before { opacity: .024; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: var(--primary); color: #030a19; padding: .8rem 1.2rem; }
 .skip-link:focus { top: 1rem; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
-header { background: #030a19cc; backdrop-filter: blur(12px); }
+header { background: #030a1940; backdrop-filter: blur(12px); }
 .section-shell { max-width: 90rem; }
 .page-shell { --section-space-before: 5rem; --section-space-after: 10rem; }
 .section-space { padding-top: var(--section-space-before); padding-bottom: var(--section-space-after); }
@@ -248,7 +248,7 @@ footer .text-\[\#777870\] { color: #c0cce0; }
 }
 
 /* Keep the chapter titles legible against moving foreground geometry. */
-[data-gsap-heading]::before { content: ""; position: absolute; inset: -6rem -6vw; z-index: -1; background: radial-gradient(ellipse closest-side, #030919bf, #030919b3 65%, transparent); pointer-events: none; }
+[data-gsap-heading]::before { content: ""; position: absolute; inset: -2rem -3vw; z-index: -1; background: radial-gradient(ellipse, #03091966, transparent 70%); pointer-events: none; }
 
 /* Share a content row so the portrait follows the text's actual position. */
 @media (min-width: 768px) {
@@ -327,26 +327,14 @@ footer .text-\[\#777870\] { color: #c0cce0; }
   #languages .language-card { min-height: 16rem; }
 }
 
-/* Readability scrims: content blocks that sit on the WebGL scene get the same
-   frosted navy as .about-stats so text keeps AA contrast on bright scenes. */
-#experience > .mt-16,
-#education .education-timeline,
-#skills article, #skills article:hover,
-#projects .section-card,
-#certifications article,
-#languages .language-card,
-.contact-panel .contact-links,
-footer > .section-shell { background: #030a19b3; backdrop-filter: blur(16px); }
-.contact-panel .contact-links { padding-inline: 1.25rem; }
-/* Open chapter titles keep the scene visible; a tight navy halo carries contrast. */
-[data-gsap-heading] .eyebrow,
-[data-gsap-heading] h2,
-[data-gsap-heading] .section-copy,
-.contact-panel .contact-title,
-#home .hero-actions > span { text-shadow: 0 0 2px #030a19, 0 0 10px #030a19, 0 0 24px #030a19cc; }
 #home .hero-actions > span { color: #a6a79e; }
-.contact-panel .contact-title { position: relative; isolation: isolate; }
-.contact-panel .contact-title::before { content: ""; position: absolute; inset: -6rem -6vw; z-index: -1; background: radial-gradient(ellipse closest-side, #030919bf, #030919b3 65%, transparent); pointer-events: none; }
+/* Soft text shadow (same as the hero intro and section copy) for text over the bright scenes. */
+#experience > .mt-16,
+#experience [data-gsap-heading] .eyebrow,
+#education .education-timeline,
+#education [data-gsap-heading] .eyebrow,
+header .nav-link { text-shadow: 0 1px 2px #010715, 0 2px 12px #010715; }
+#education .education-year { text-shadow: none; }
 
 /* About lead line: the site's serif-italic emphasis (as in the hero and contact titles). */
 [data-gsap-heading] .section-lead { max-width: 40rem; margin: 1.25rem auto 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.3rem; line-height: 1.55; color: #fff8e7; text-shadow: 0 2px 12px #010715; }
