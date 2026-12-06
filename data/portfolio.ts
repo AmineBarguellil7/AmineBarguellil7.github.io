@@ -388,8 +388,8 @@ export const portfolioData = {
     { name: "English", nativeName: "English", lang: "en", dir: "ltr", level: "Professional working proficiency" },
   ],
   contact: {
-    email: "amine.barguellil@esprit.tn",
-    emailHref: "mailto:amine.barguellil@esprit.tn",
+    email: "aminebarguellil7@gmail.com",
+    emailHref: "mailto:aminebarguellil7@gmail.com",
     linkedinHref: "https://www.linkedin.com/in/amine-barguellil",
     githubHref: "https://github.com/AmineBarguellil7",
     location: "Tunisia (UTC+1) · Open to remote",
